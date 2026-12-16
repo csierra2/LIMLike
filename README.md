@@ -23,10 +23,7 @@ conda env create -f environment.yml && conda activate limlike
 pip install -e .
 ```
 
-## Where the data lives
-
-Nothing in the repo hardcodes a path. Every input and output hangs off
-`$LIMLIKE_DATA` (default `./data`):
+## Data locations
 
 ```
 data/cubes       mock intensity cubes, one directory per cube_name
@@ -41,7 +38,7 @@ data/chains      cobaya yamls, chains, covariance caches
 Any one of them can be moved on its own with `LIMLIKE_CUBES`, `LIMLIKE_CHAINS`
 and so on (`limlike/roots.py`).
 
-## Workflow
+## Pipeline
 
 ```bash
 # 0. galaxy count maps on the same tiles as the cubes (the cubes come from SIDES)
@@ -56,10 +53,6 @@ python configs/make_config.py slim_joint
 python -m limlike.fisher data/chains/slim_joint.yaml
 mpirun python -m cobaya run -r data/chains/slim_joint.yaml
 ```
-
-The covariance build is expensive (about an hour for the joint SLIM run), so it
-belongs in a batch job, as do the pipeline and the chain. It is cached next to the chain and fingerprinted against
-its inputs, so restarts and the Fisher step share one build.
 
 ## Layout
 
@@ -82,12 +75,6 @@ catalogs/            galaxy count maps: LSST-like photo-z, DESI-like spec-z
 configs/             make_config.py: one entry per run
 ```
 
-## Chains made before the cleanup
-
-The git tag `paper-chains` is the code the paper's chains were run with. To
-resume one of those chains, check out `paper-chains`; for a new run, write a
-fresh yaml with `configs/make_config.py`.
-
 ## Using it on your own survey
 
 - **A new dataset** is one entry in `limlike/pipe/datasets.py`: cube and
@@ -101,6 +88,3 @@ fresh yaml with `configs/make_config.py`.
   running is handled the same way the CIB is. A CMB hook is built in
   (`add_cmb=True`, you supply the maps); see `limlike/pipe/README.md`.
 
-## License
-
-MIT
