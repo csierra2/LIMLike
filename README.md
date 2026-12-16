@@ -1,11 +1,11 @@
 # LIMLike
 
-Joint analysis of line intensity maps and galaxy surveys. LIMLike forward-models
-the line-line, galaxy-line and galaxy-galaxy angular power spectra of a mm-wave
-intensity mapping survey crossed with a galaxy catalog, and fits the amplitude of
+Joint analysis of line intensity maps and galaxy surveys. Models
+the line-line, galaxy-line and galaxy-galaxy angular power spectra of a
+a LIM cube crossed with a galaxy catalog, and fits the amplitude of
 every line in every redshift bin with a [Cobaya](https://cobaya.readthedocs.io)
-likelihood. It was built for the SPT-SLIM x LSST forecast in Sierra et al. (in
-prep).
+likelihood. It was built for the SPT-SLIM x LSST forecast in Sierra & Karkare 2026 
+[arXiv:2610.20467](https://arxiv.org/abs/2610.20467)
 
 It does three things:
 
