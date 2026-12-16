@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# data, chains and anything site-specific stay out of the repo
+/data
+/local/
+slurm_logs/
+robustness/cov_cache
+robustness/results
+paper/cache/cube_slices_*.npz
+paper/cache/*.covcache.pkl
+forecast/cache/
+examples/out/
+
+# generated figures
+paper/images/*
+forecast/images/*
+!paper/images/.gitkeep
+!forecast/images/.gitkeep
+
+# notebook outputs
+examples/out/
+
+# ignored for now
+/examples/
+/robustness/
+/tests/
+/paper/
+.claude/
+.pytest_cache/
+/jobs/
+/forecast/

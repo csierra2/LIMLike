@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "limlike"
+version = "0.2.0"
+description = "Joint line intensity mapping x galaxy survey likelihood: mock data pipeline, Cobaya likelihood, and parameter inference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "numpy",
+    "scipy",
+    "h5py",
+    "astropy",
+    "pixell",
+    "pyccl",
+    "cobaya",
+    "getdist",
+    "pyyaml",
+    "pandas",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib", "scienceplots", "pyarrow"]
+cmb = ["pysm3", "healpy"]
+
+[tool.setuptools.packages.find]
+include = ["limlike*"]
